@@ -1,0 +1,568 @@
+/* GENERAL STYLES */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --background: #f4f6f8;
+  --surface: #ffffff;
+  --text-primary: #111827;
+  --text-secondary: #6b7280;
+  --border: #e5e7eb;
+  --accent: #2563eb;
+  --accent-light: #eff6ff;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
+}
+
+/* DARK MODE */
+body.dark-mode {
+  --background: #0f172a;
+  --surface: #1e293b;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --border: #334155;
+  --accent: #60a5fa;
+  --accent-light: #1e3a5f;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+/* BODY */
+body {
+  min-height: 100vh;
+  color: var(--text-primary);
+  font-family: "Inter", sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+
+  background-image: linear-gradient(
+      rgba(244, 246, 248, 0.85),
+      rgba(244, 246, 248, 0.85)
+    ),
+    url("images/bg-light.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+body.dark-mode {
+  background-image: linear-gradient(
+      rgba(15, 23, 42, 0.75),
+      rgba(15, 23, 42, 0.75)
+    ),
+    url("images/bg-dark.jpg");
+}
+
+/* HEADER */
+.header {
+  height: 72px;
+  padding: 0 6%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+
+  transition: 0.3s ease;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.logo i {
+  color: var(--accent);
+  font-size: 22px;
+}
+
+.header-controls {
+  display: flex;
+  gap: 10px;
+}
+
+/* Buttons in the header */
+.control-button {
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid var(--border);
+  border-radius: 10px;
+
+  background: var(--surface);
+  color: var(--text-primary);
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.25s ease;
+}
+
+.control-button:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-light);
+  transform: translateY(-2px);
+}
+
+/* MAIN CONTAINER */
+.container {
+  width: min(1100px, 90%);
+  margin: 0 auto;
+  padding: 60px 0;
+}
+
+/* MAIN CLOCK */
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-bottom: 16px;
+
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.12);
+}
+
+.main-clock-card {
+  padding: 55px 30px;
+
+  text-align: center;
+
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+
+  box-shadow: var(--shadow);
+
+  transition: 0.3s ease;
+}
+
+.main-time {
+  font-size: clamp(50px, 9vw, 100px);
+  font-weight: 700;
+  letter-spacing: -3px;
+  line-height: 1;
+}
+
+.period {
+  margin-top: 12px;
+
+  color: var(--accent);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.main-date {
+  margin-top: 22px;
+  color: var(--text-secondary);
+  font-size: 16px;
+}
+
+.timezone {
+  margin-top: 8px;
+
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+/* SECTION HEADINGS */
+.city-section,
+.add-city-section,
+.world-clock-section {
+  margin-top: 65px;
+}
+
+.section-heading {
+  margin-bottom: 24px;
+}
+
+.section-heading h2 {
+  margin-bottom: 7px;
+  font-size: 25px;
+}
+
+.section-heading p {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+/* CITY SELECTOR */
+.city-selector {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  margin-bottom: 20px;
+}
+
+.city-selector label {
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.city-selector select {
+  width: 100%;
+  padding: 14px 16px;
+
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  outline: none;
+
+  background: var(--surface);
+  color: var(--text-primary);
+
+  font-family: inherit;
+  font-size: 15px;
+
+  cursor: pointer;
+
+  transition: 0.25s ease;
+}
+
+.city-selector select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-light);
+}
+
+/* SELECTED CITY */
+.selected-city-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+
+  padding: 28px;
+
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+
+  box-shadow: var(--shadow);
+}
+
+.selected-city-info span {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.selected-city-info h3 {
+  margin-top: 5px;
+  font-size: 27px;
+}
+
+.selected-city-info p {
+  margin-top: 6px;
+
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.selected-city-time {
+  text-align: right;
+}
+
+#selectedCityTime {
+  font-size: 38px;
+  font-weight: 700;
+}
+
+#selectedCityDate {
+  margin-top: 8px;
+
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.add-city-box {
+  position: relative;
+}
+
+.add-city-box label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.add-city-box input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  outline: none;
+  background: var(--surface);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 15px;
+  transition: 0.25s ease;
+}
+
+.add-city-box input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-light);
+}
+
+.city-suggestions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  max-height: 220px;
+  overflow-y: auto;
+  margin-top: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+.city-suggestion-item {
+  padding: 12px 16px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.15s ease;
+}
+
+.city-suggestion-item:hover {
+  background: var(--accent-light);
+  color: var(--accent);
+}
+
+.city-suggestion-item:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: -2px;
+  background: var(--accent-light);
+  color: var(--accent);
+}
+
+.suggestion-hint {
+  padding: 10px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* WORLD CLOCK GRID */
+.world-clock-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+/* WORLD CLOCK CARDS */
+.clock-card {
+  padding: 24px;
+
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+
+  box-shadow: var(--shadow);
+
+  transition: 0.25s ease;
+}
+
+.clock-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent);
+}
+
+.clock-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.clock-card-header h3 {
+  font-size: 18px;
+}
+
+.clock-card-header p {
+  margin-top: 4px;
+
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.clock-card-header i {
+  color: var(--accent);
+}
+
+.remove-city-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 14px;
+  padding: 4px 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.remove-city-btn:hover {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.world-time {
+  margin-top: 28px;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.world-date {
+  margin-top: 8px;
+
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.world-timezone {
+  display: inline-block;
+
+  margin-top: 14px;
+  padding: 5px 9px;
+
+  border-radius: 6px;
+
+  background: var(--accent-light);
+  color: var(--accent);
+
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.day-night-icon {
+  display: inline-block;
+  margin-top: 14px;
+  margin-left: 8px;
+  font-size: 13px;
+}
+
+.day-night-icon .fa-sun {
+  color: #f59e0b;
+}
+
+.day-night-icon .fa-moon {
+  color: #818cf8;
+}
+
+/* FOOTER */
+.footer {
+  padding: 25px;
+
+  text-align: center;
+
+  border-top: 1px solid var(--border);
+
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.footer span {
+  margin: 0 6px;
+}
+
+/* TABLET */
+@media (max-width: 800px) {
+  .world-clock-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .container {
+    padding: 45px 0;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .header {
+    height: 65px;
+    padding: 0 5%;
+  }
+
+  .logo {
+    font-size: 17px;
+  }
+
+  .container {
+    width: 92%;
+    padding: 35px 0;
+  }
+
+  .main-clock-card {
+    padding: 45px 15px;
+    border-radius: 18px;
+  }
+
+  .main-time {
+    font-size: 48px;
+    letter-spacing: -2px;
+  }
+
+  .main-time,
+  .world-time,
+  #selectedCityTime {
+    transition: opacity 0.15s ease;
+  }
+
+  .digit-fade {
+    opacity: 0.3;
+  }
+
+  .selected-city-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .selected-city-time {
+    width: 100%;
+    text-align: left;
+  }
+
+  #selectedCityTime {
+    font-size: 32px;
+  }
+
+  .world-clock-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .city-section,
+  .world-clock-section {
+    margin-top: 50px;
+  }
+}

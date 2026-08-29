@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>World Digital Clock</title>
+
+    <!-- Google Font: Inter -->
+    <!-- Online font used for a clean, modern interface -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome: Online version for icons 
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    -->
+
+    <!--
+      Font
+      Awesome
+      local
+      version
+      -
+      offline
+      backup
+    -->
+    <link rel="stylesheet" href="css/all.min.css" />
+
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- HEADER -->
+    <header class="header">
+      <div class="logo">
+        <i class="fa-regular fa-clock"></i>
+        <span>World Clock</span>
+      </div>
+
+      <div class="header-controls">
+        <!-- Switch between 12-hour and 24-hour format -->
+        <button id="formatToggle" class="control-button">12H</button>
+
+        <!-- Switch between light and dark mode -->
+        <button id="themeToggle" class="control-button">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="container">
+      <!-- MAIN CLOCK -->
+      <section class="main-clock-section">
+        <div class="section-label">
+          <span class="live-dot"></span>
+          <span>YOUR LOCAL TIME</span>
+        </div>
+
+        <div class="main-clock-card">
+          <!-- JavaScript will update the time every second -->
+          <div id="mainTime" class="main-time">00:00:00</div>
+
+          <!-- AM/PM appears when 12-hour format is active -->
+          <div id="mainPeriod" class="main-period">AM</div>
+
+          <!-- JavaScript will update the current date -->
+          <div id="mainDate" class="main-date">Monday, August 24, 2026</div>
+
+          <div id="mainTimezone" class="timezone">Local Time</div>
+        </div>
+      </section>
+
+      <!-- CITY SELECTION -->
+      <section class-="city-section">
+        <div class="section-heading">
+          <h2>Explore a City</h2>
+          <p>Select a city to view its current local time.</p>
+        </div>
+
+        <div class="city-selector">
+          <label for="citySelect">Select City</label>
+
+          <select id="citySelect">
+            <option value="Africa/Lagos">Lagos, Nigeria</option>
+
+            <option value="Europe/London">London, United Kingdom</option>
+
+            <option value="America/New_York">New York, United States</option>
+
+            <option value="Asia/Dubai">Dubai, United Arab Emirates</option>
+
+            <option value="Asia/Tokyo">Tokyo, Japan</option>
+
+            <option value="Australia/Sydney">Sydney, Australia</option>
+          </select>
+        </div>
+
+        <!-- Selected city information -->
+        <div id="selectedCityCard" class="selected-city-card">
+          <div class="selected-city-info">
+            <span id="selectedCityCountry">Nigeria</span>
+
+            <h3 id="selectedCityName">Lagos</h3>
+
+            <p id="selectedCityTimezone">Africa/Lagos</p>
+          </div>
+
+          <div class="selected-city-time">
+            <div id="selectedCityTime">00:00:00</div>
+
+            <div id="selectedCityDate">Monday, August 24, 2026</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ADD YOUR OWN CITY -->
+      <section class="add-city-section">
+        <div class="section-heading">
+          <h2>Add Your Own City</h2>
+          <p>Type any city and add it to your world clock below.</p>
+        </div>
+
+        <div class="add-city-box">
+          <label for="customCityInput">City Name</label>
+          <input
+            type="text"
+            id="customCityInput"
+            placeholder="Type a city, e.g. Singapore"
+            autocomplete="off"
+          />
+          <div id="citySuggestions" class="city-suggestions"></div>
+        </div>
+      </section>
+
+      <!-- WORLD CLOCK -->
+      <section class="world-clock-section">
+        <div class="section-heading">
+          <h2>World Clock</h2>
+          <p>Current time around the world.</p>
+        </div>
+
+        <div id="worldClockContainer" class="wordl-clock-grid">
+          <!-- Lagos -->
+          <article class="clock-card">
+            <div class="clock-card-header">
+              <div>
+                <h3>Lagos</h3>
+                <p>Nigeria</p>
+              </div>
+
+              <i class="fa-solid fa-location-dot"></i>
+            </div>
+
+            <div class="world-time" data-timezone="Africa/Lagos">00:00:00</div>
+
+            <div class="world-date" data-date-timezone="Africa/Lagos">
+              Monday, August 24, 2026
+            </div>
+
+            <div class="world-timezone" data-offset-timezone="Africa/Lagos">
+              UTC+01:00
+            </div>
+            <div class="day-night-icon" data-icon-timezone="Africa/Lagos">
+              <i class="fa-solid fa-sun"></i>
+            </div>
+          </article>
+
+          <!-- London -->
+          <article class="clock-card">
+            <div class="clock-card-header">
+              <div>
+                <h3>London</h3>
+                <p>United Kingdom</p>
+              </div>
+
+              <i class="fa-solid fa-location-dot"></i>
+            </div>
+
+            <div class="world-time" data-timezone="Europe/London">00:00:00</div>
+
+            <div class="world-date" data-date-timezone="Europe/London">
+              Monday, August 24, 2026
+            </div>
+
+            <div class="world-timezone" data-offset-timezone="Europe/London">
+              UTC+00:00
+            </div>
+            <div class="day-night-icon" data-icon-timezone="Europe/London">
+              <i class="fa-solid fa-sun"></i>
+            </div>
+          </article>
+
+          <!-- New York -->
+          <article class="clock-card">
+            <div class="clock-card-header">
+              <div>
+                <h3>New York</h3>
+                <p>United States</p>
+              </div>
+
+              <i class="fa-solid fa-location-dot"></i>
+            </div>
+
+            <div class="world-time" data-timezone="America/New_York">
+              00:00:00
+            </div>
+
+            <div class="world-date" data-date-timezone="America/New_York">
+              Monday, August 24, 2026
+            </div>
+
+            <div class="world-timezone" data-offset-timezone="America/New_York">
+              UTC-04:00
+            </div>
+            <div class="day-night-icon" data-icon-timezone="America/New_York">
+              <i class="fa-solid fa-sun"></i>
+            </div>
+          </article>
+
+          <!--Dubai -->
+          <article class="clock-card">
+            <div class="clock-card-header">
+              <div>
+                <h3>Dubai</h3>
+                <p>United Arab Emirates</p>
+              </div>
+
+              <i class="fa-solid fa-location-dot"></i>
+            </div>
+
+            <div class="world-time" data-timezone="Asia/Dubai">00:00:00</div>
+
+            <div class="world-date" data-date-timezone="Asia/Dubai">
+              Monday, August 24, 2026
+            </div>
+
+            <div class="world-timezone" data-offset-timezone="Asia/Dubai">
+              UTC+04:00
+            </div>
+            <div class="day-night-icon" data-icon-timezone="Asia/Dubai">
+              <i class="fa-solid fa-sun"></i>
+            </div>
+          </article>
+
+          <!-- Tokyo -->
+          <article class="clock-card">
+            <div class="clock-card-header">
+              <div>
+                <h3>Tokyo</h3>
+                <p>Japan</p>
+              </div>
+
+              <i class="fa-solid fa-location-dot"></i>
+            </div>
+
+            <div class="world-time" data-timezone="Asia/Tokyo">00:00:00</div>
+
+            <div class="world-date" data-date-timezone="Asia/Tokyo">
+              Monday, August 24, 2026
+            </div>
+
+            <div class="world-timezone" data-offset-timezone="Asia/Tokyo">
+              UTC+09:00
+            </div>
+            <div class="day-night-icon" data-icon-timezone="Asia/Tokyo">
+              <i class="fa-solid fa-sun"></i>
+            </div>
+          </article>
+
+          <!-- Sydney -->
+          <article class="clock-card">
+            <div class="clock-card-header">
+              <div>
+                <h3>Sydney</h3>
+                <p>Australia</p>
+              </div>
+
+              <i class="fa-solid fa-location-dot"></i>
+            </div>
+
+            <div class="world-time" data-timezone="Australia/Sydney">
+              00:00:00
+            </div>
+
+            <div class="world-date" data-date-timezone="Australia/Sydney">
+              Monday, August 24, 2026
+            </div>
+
+            <div class="world-timezone" data-offset-timezone="Australia/Sydney">
+              UTC+10:00
+            </div>
+            <div class="day-night-icon" data-icon-timezone="Australia/Sydney">
+              <i class="fa-solid fa-sun"></i>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <p>
+        World Digital Clock
+        <span>.</span>
+        Live time across the world
+      </p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+  </body>
+</html>
