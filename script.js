@@ -174,7 +174,7 @@ function updateMainClock() {
   // Date() gets the current date and time from the user's system.
   const now = new Date();
 
-  animateTextChange(mainTime, formatTime(now));
+  animateTextChange(mainTime, formatTime(now).replace(/\s?(AM|PM)$/i, ""));
 
   mainDate.textContent = formatDate(now);
 
@@ -259,7 +259,7 @@ function updateWorldClocks() {
         hour: "numeric",
         hourCycle: "h23",
       }).format(now),
-      10
+      10,
     );
 
     const icon = element.querySelector("i");
@@ -355,7 +355,7 @@ function levenshteinDistance(a, b) {
         matrix[i][j] = Math.min(
           matrix[i - 1][j - 1] + 1,
           matrix[i][j - 1] + 1,
-          matrix[i - 1][j] + 1
+          matrix[i - 1][j] + 1,
         );
       }
     }
